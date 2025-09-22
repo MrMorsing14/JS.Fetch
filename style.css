@@ -1,0 +1,8 @@
+.userName{
+    display: flex;
+    flex: 1;
+}
+.userEmail{
+    display: flex;
+    flex: 2;
+}
