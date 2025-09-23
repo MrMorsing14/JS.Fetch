@@ -62,18 +62,29 @@ async function handleFormSubmit(e) {
   const email = document.querySelector("#email").value.trim();
   const username = document.querySelector("#userName").value.trim();
 
-  const newUser = { name, email, username };
+  const userData = { name, email, username };
 
-  try {
-    const created = await createUser(newUser);
+  
+  if (editingUserId) {
+    
+    const updated = await updateUser(editingUserId, userData);
+
+    
+    const row = document.querySelector(`[data-user-id="${editingUserId}"]`);
+    row.children[0].textContent = updated.name;
+    row.children[1].textContent = updated.email;
+    row.children[2].textContent = updated.username;
+
+    showMessage("User updated!", "success");
+    editingUserId = null; 
+  } else {
+    
+    const created = await createUser(userData);
     displayUser(created);
     showMessage("User created!", "success");
-
-    e.target.reset();
-  } catch (err) {
-    console.error(err);
-    showMessage("Failed to create user.", "error");
   }
+
+  e.target.reset(); 
 }
 
 async function createUser(user) {
@@ -105,10 +116,19 @@ async function deleteUser(id) {
   return true;
 }
 
-function clickHandler() {
+function clickHandler(e) {
   document.querySelector("#userTable").addEventListener("click", async (e) => {
     if (e.target.classList.contains("edit-btn")) {
-      console.log("Edit clicked");
+      const row = e.target.closest("tr");
+      const userId = row.dataset.userId
+
+      document.querySelector("#name").value = row.children[0].textContent.replace(";", "");
+      document.querySelector("#email").value = row.children[1].textContent;
+      document.querySelector("#userName").value = row.children[2].textContent;
+
+      editingUserId = userId
+      showMessage("edidting user..", "success")
+
     } else if (e.target.classList.contains("delete-btn")) {
       const row = e.target.closest("tr");
       const userId = row.dataset.userId;
@@ -124,7 +144,7 @@ function clickHandler() {
   });
 }
 function showMessage(message, type = "success") {
-  console.log(message);
+  
   const msgEl = document.querySelector("#msg");
   msgEl.textContent = message;
   msgEl.className = type;
@@ -132,5 +152,21 @@ function showMessage(message, type = "success") {
   setTimeout(() => {
     msgEl.textContent = "";
     msgEl.className = "";
-  }, 3000);
+  }, 1000);
+}
+
+async function updateUser(id, user) {
+  const resp = await fetch(`${BaseURL}/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(user),
+  });
+
+  if (!resp.ok) {
+    console.error("Failed to update user", resp.statusText);
+    showMessage("Failed to update user.", "error");
+    return user; 
+  }
+
+  return await resp.json();
 }
