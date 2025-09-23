@@ -13,17 +13,25 @@
         <p id = msg></p>
     </div>
 
-    <table id = userTable></table>
-        
+    <table id="userTable" border="1" cellpadding="8">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Username</th>
+    </tr>
+  </thead>
+  <tbody>
 
+  </tbody>
+</table>
     <form id = userForm>
-        <input type="text" placeholder="name" id = name> 
-        <input type="text" placeholder="email" id = email>
+        <input type="text" placeholder="name" id = name required> 
+        <input type="text" placeholder="email" id = email required>
+        <input type="text" placeholder="username" id= "userName" required>
         <input type = "submit"></input>
-    </form  
+    </form>    
+      
 </body>
-<script src="app.js"></script>
-<script src="//cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
-
-
+    <script src="app.js"></script>
 </html>

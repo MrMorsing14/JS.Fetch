@@ -1,8 +1,98 @@
-.userName{
-    display: flex;
-    flex: 1;
+#userTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  overflow: hidden;
 }
-.userEmail{
-    display: flex;
-    flex: 2;
+
+#userTable thead {
+  background-color: #3498db;
+  color: #fff;
+  text-align: left;
+}
+
+#userTable th,
+#userTable td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+#userTable tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Form container */
+#userForm {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap; /* make it wrap nicely on smaller screens */
+}
+
+/* Inputs */
+#userForm input[type="text"],
+#userForm input[type="email"] {
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border 0.3s ease;
+}
+
+#userForm input[type="text"]:focus,
+#userForm input[type="email"]:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+/* Submit button */
+#userForm input[type="submit"] {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#userForm input[type="submit"]:hover {
+  background-color: lightseagreen;
+}
+
+#messageDiv {
+  margin: 1em 0;
+}
+
+#msg.success {
+  background: #eafbe7;
+  color: green;
+  border: 1px solid green;
+}
+
+#msg.error {
+  background: #fdecea;
+  color: red;
+  border: 1px solid red;
 }
